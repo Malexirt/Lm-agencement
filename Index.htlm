@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LM Agencement | Menuiserie d'agencement</title>
+  <meta name="description" content="LM Agencement, entreprise de menuiserie d'agencement sur mesure pour professionnels et particuliers : aménagement intérieur, mobilier sur mesure, banques, assurances, commerces et bureaux." />
+  <style>
+    :root {
+      --bg: #f7f5f1;
+      --surface: #ffffff;
+      --text: #1e1e1e;
+      --muted: #666;
+      --primary: #7a5a3a;
+      --primary-dark: #5d4329;
+      --line: #e7e1d8;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: #171717;
+      color: #f4f4f4;
+      font-size: 0.95rem;
+    }
+
+    .topbar .container {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(247,245,241,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      gap: 20px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: 0.02em;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 22px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: white;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .hero {
+      padding: 70px 0 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 34px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      background: #efe7dd;
+      color: var(--primary-dark);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4.3rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 24px;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+      color: var(--primary-dark);
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 540px;
+      object-fit: cover;
+    }
+
+    .hero-card-content {
+      padding: 24px;
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+      margin-bottom: 8px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.18rem;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 12px;
+    }
+
+    .dark-band {
+      background: #1e1a16;
+      color: #fff;
+    }
+
+    .dark-band .section-head p,
+    .dark-band .card p,
+    .dark-band .card li {
+      color: #ddd4cb;
+    }
+
+    .dark-band .card {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.09);
+      box-shadow: none;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .project img {
+      height: 250px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .project-content {
+      padding: 20px;
+    }
+
+    .project-content small {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #efe7dd;
+      color: var(--primary-dark);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 14px 0;
+      color: var(--primary-dark);
+    }
+
+    .price-card ul {
+      padding-left: 18px;
+      margin: 18px 0 22px;
+    }
+
+    .trust {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .trust-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+    }
+
+    .contact-panel,
+    form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: grid;
+      gap: 8px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 12px;
+      border: 1px solid #d8d1c7;
+      font: inherit;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .note {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    footer {
+      background: #171717;
+      color: #f0f0f0;
+      padding: 26px 0;
+      margin-top: 50px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-grid p {
+      color: #d0d0d0;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .contact-grid,
+      .cards,
+      .projects,
+      .pricing,
+      .trust {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card img {
+        height: 420px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .mobile-toggle {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+      }
+
+      nav.open {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 16px;
+      }
+
+      .hero-grid,
+      .cards,
+      .projects,
+      .pricing,
+      .trust,
+      .contact-grid,
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+      }
+
+      h1 {
+        font-size: 2.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div>📍 Zone d'intervention : Oise, Hauts-de-France, région parisienne</div>
+      <div>📞 <a href="tel:+33633395715">06 33 39 57 15</a> &nbsp; | &nbsp; ✉️ <a href="mailto:cmartin.lmag@gmail.com">cmartin.lmag@gmail.com</a> &nbsp; | &nbsp; <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#accueil" class="logo">LM <span>Agencement</span></a>
+      <button class="mobile-toggle" aria-label="Ouvrir le menu" id="menuToggle">☰</button>
+      <nav id="mainNav">
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+          <li><a href="#offres">Offres</a></li>
+          <li><a href="#entreprise">Entreprise</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a class="btn" href="#contact">Demander un devis</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Menuiserie d'agencement sur mesure</span>
+          <h1>Des aménagements intérieurs professionnels, sobres et durables.</h1>
+          <p>
+            Nous concevons et réalisons des projets de menuiserie d'agencement pour les professionnels et les particuliers : bureaux, banques, assurances, commerces, espaces d'accueil, mobilier sur mesure et aménagement intérieur.
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn">Obtenir un devis</a>
+            <a href="#realisations" class="btn btn-outline">Voir nos réalisations</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>Sur mesure</strong>
+              <span>Étude personnalisée selon vos contraintes et vos usages.</span>
+            </div>
+            <div class="stat">
+              <strong>Professionnel</strong>
+              <span>Image sérieuse adaptée aux environnements exigeants.</span>
+            </div>
+            <div class="stat">
+              <strong>Réactif</strong>
+              <span>Échanges simples, prise de contact rapide et claire.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80" alt="Intérieur en bois sur mesure" />
+          <div class="hero-card-content">
+            <strong>LM Agencement</strong>
+            <p class="note">Remplace cette image par une photo réelle de ton travail pour inspirer immédiatement confiance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Nos services</h2>
+            <p>Présente ici clairement ce que tu proposes. Les visiteurs doivent comprendre en quelques secondes si tu peux répondre à leur besoin.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Agencement professionnel</h3>
+            <p>Aménagement de bureaux, espaces d'accueil, salles de réunion, agences, banques, assurances et locaux commerciaux.</p>
+            <ul>
+              <li>Comptoirs et accueils</li>
+              <li>Habillages muraux</li>
+              <li>Rangements sur mesure</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Mobilier sur mesure</h3>
+            <p>Fabrication de meubles adaptés à l'espace, à l'image de marque et aux contraintes techniques du lieu.</p>
+            <ul>
+              <li>Bibliothèques</li>
+              <li>Bureaux et banques d'accueil</li>
+              <li>Meubles techniques</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Aménagement intérieur</h3>
+            <p>Optimisation et mise en valeur des espaces avec des solutions fonctionnelles, durables et soignées.</p>
+            <ul>
+              <li>Placards et dressings</li>
+              <li>Séparations et claustras</li>
+              <li>Finitions haut de gamme</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark-band" id="entreprise">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Une image sérieuse pour des clients exigeants</h2>
+            <p>Cette section sert à rassurer. Elle est importante si tu travailles déjà avec des entreprises, des cabinets, des agences ou des enseignes reconnues.</p>
+          </div>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Écoute et précision</h3>
+            <p>Chaque projet démarre par une compréhension précise du besoin, des contraintes du lieu et du résultat attendu.</p>
+          </article>
+
+          <article class="card">
+            <h3>Qualité d'exécution</h3>
+            <p>Le soin apporté aux matériaux, aux finitions et à la pose garantit un rendu propre, durable et cohérent avec l'image du client.</p>
+          </article>
+
+          <article class="card">
+            <h3>Respect des délais</h3>
+            <p>Une organisation claire et un suivi sérieux permettent d'avancer efficacement, avec un interlocuteur facilement joignable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="realisations">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Quelques réalisations</h2>
+            <p>Remplace ces exemples par tes vraies photos. C'est la partie la plus importante du site pour convaincre tes futurs clients.</p>
+          </div>
+        </div>
+
+        <div class="projects">
+          <article class="project">
+            <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=80" alt="Aménagement de bureau" />
+            <div class="project-content">
+              <small>Bureaux professionnels</small>
+              <h3>Aménagement sur mesure d'un espace de travail</h3>
+              <p>Création d'un environnement sobre, pratique et cohérent avec l'identité de l'entreprise.</p>
+            </div>
+          </article>
+
+          <article class="project">
+            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1200&q=80" alt="Mobilier sur mesure" />
+            <div class="project-content">
+              <small>Mobilier personnalisé</small>
+              <h3>Conception d'un ensemble en bois sur mesure</h3>
+              <p>Travail des lignes, du rangement et des finitions pour un rendu durable et fonctionnel.</p>
+            </div>
+          </article>
+
+          <article class="project">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80" alt="Intérieur haut de gamme" />
+            <div class="project-content">
+              <small>Accueil / commerce</small>
+              <h3>Habillage intérieur et agencement d'accueil</h3>
+              <p>Mise en valeur de l'espace avec une fabrication adaptée à l'usage quotidien et à l'image du lieu.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="offres">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Services spéciaux à prix fixe</h2>
+            <p>Tu peux utiliser cette section pour proposer des prestations simples, lisibles et rassurantes. Les prix ci-dessous sont des exemples à modifier.</p>
+          </div>
+        </div>
+
+        <div class="pricing">
+          <article class="price-card">
+            <span class="badge">Exemple</span>
+            <h3>Visite & conseil</h3>
+            <div class="price">149 €</div>
+            <p>Déplacement, prise de cotes, échange sur le besoin et proposition de pistes adaptées.</p>
+            <ul>
+              <li>Analyse du projet</li>
+              <li>Conseils d'aménagement</li>
+              <li>Compte-rendu simple</li>
+            </ul>
+            <a href="#contact" class="btn">Être rappelé</a>
+          </article>
+
+          <article class="price-card">
+            <span class="badge">Populaire</span>
+            <h3>Petit agencement sur mesure</h3>
+            <div class="price">À partir de 890 €</div>
+            <p>Solution adaptée pour un meuble simple, un rangement ou un aménagement ciblé.</p>
+            <ul>
+              <li>Étude personnalisée</li>
+              <li>Fabrication sur mesure</li>
+              <li>Pose selon besoin</li>
+            </ul>
+            <a href="#contact" class="btn">Demander un devis</a>
+          </article>
+
+          <article class="price-card">
+            <span class="badge">Pro</span>
+            <h3>Agencement d'accueil</h3>
+            <div class="price">Sur devis</div>
+            <p>Pour banques, assurances, cabinets, commerces et espaces recevant du public.</p>
+            <ul>
+              <li>Étude du cahier des charges</li>
+              <li>Fabrication adaptée au lieu</li>
+              <li>Finitions professionnelles</li>
+            </ul>
+            <a href="#contact" class="btn">Nous contacter</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Ils peuvent vous faire confiance</h2>
+            <p>Remplace cette zone par des vrais noms de clients, des secteurs d'activité ou des témoignages si tu en as l'autorisation.</p>
+          </div>
+        </div>
+
+        <div class="trust">
+          <div class="trust-item">Banques</div>
+          <div class="trust-item">Assurances</div>
+          <div class="trust-item">Bureaux</div>
+          <div class="trust-item">Commerces</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contact</h2>
+            <p>Le plus important : rendre la prise de contact simple. Mets ton vrai numéro, ton email pro et ta zone d'intervention.</p>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <aside class="contact-panel">
+            <h3>Parlons de votre projet</h3>
+            <p>Pour toute demande de devis, de rendez-vous ou d'information, contactez-nous par téléphone, email ou via le formulaire.</p>
+            <ul class="contact-list">
+              <li><strong>Téléphone :</strong> <a href="tel:+33633395715">06 33 39 57 15</a></li>
+              <li><strong>Email :</strong> <a href="mailto:cmartin.lmag@gmail.com">cmartin.lmag@gmail.com</a></li>
+              <li><strong>Zone :</strong> Oise, Hauts-de-France, région parisienne</li>
+              <li><strong>Horaires :</strong> Lun - Ven | 8h00 - 18h00</li>
+            </ul>
+            <p class="note" style="margin-top:16px;">
+              Pour un site réellement en ligne, le formulaire devra être relié à un service d'envoi d'email ou à un back-end. En attendant, ce bouton ouvre le logiciel mail du visiteur.
+            </p>
+          </aside>
+
+          <form action="mailto:cmartin.lmag@gmail.com" method="post" enctype="text/plain">
+            <div class="row">
+              <label>
+                Nom
+                <input type="text" name="Nom" placeholder="Votre nom" required />
+              </label>
+              <label>
+                Téléphone
+                <input type="tel" name="Téléphone" placeholder="Votre téléphone" />
+              </label>
+            </div>
+
+            <div class="row">
+              <label>
+                Email
+                <input type="email" name="Email" placeholder="Votre email" required />
+              </label>
+              <label>
+                Type de projet
+                <select name="Projet">
+                  <option>Agencement professionnel</option>
+                  <option>Mobilier sur mesure</option>
+                  <option>Aménagement intérieur</option>
+                  <option>Autre</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Message
+              <textarea name="Message" placeholder="Décrivez votre projet, vos délais, votre localisation..."></textarea>
+            </label>
+
+            <button type="submit" class="btn">Envoyer la demande</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>LM Agencement</strong>
+        <p>Menuiserie d'agencement sur mesure pour professionnels et particuliers dans l'Oise, les Hauts-de-France et la région parisienne.</p>
+      </div>
+      <div>
+        <p>© 2026 - Tous droits réservés</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('mainNav');
+
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
